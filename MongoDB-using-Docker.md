@@ -38,3 +38,9 @@ Containers are light in weight which makes them portable, and they are isolated 
 
 ![Convert to container](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/Screenshot%202024-09-28%20135411.png)
 
+
+### (Optional) Combining the image addition and conversion to container along with setting the mongoDB configurations
+
+> Command -> `docker run -d --name mongo-demo -e MONGO_INITDB_ROOT_USERNAME=mongoadmin -e MONGO_INITDB_ROOT_PASSWORD=mongodemo -p 27017:27017 mongo`
+
+![Combining image & creating container & mongo configurations](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/Screenshot%202024-09-28%20141824.png)
