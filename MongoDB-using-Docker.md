@@ -44,3 +44,9 @@ Containers are light in weight which makes them portable, and they are isolated 
 > Command -> `docker run -d --name mongo-demo -e MONGO_INITDB_ROOT_USERNAME=mongoadmin -e MONGO_INITDB_ROOT_PASSWORD=mongodemo -p 27017:27017 mongo`
 
 ![Combining image & creating container & mongo configurations](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/Screenshot%202024-09-28%20141824.png)
+
+### Verify the MongoDB connection and try connecting to mongo from the terminal
+
+> Command -> `docker exec -it mongo-demo mongosh -u mongoadmin -p mongodemo --authenticationDatabase admin1`
+
+![Verifying Mongo Connection](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/Screenshot%202024-09-28%20152421.png)
