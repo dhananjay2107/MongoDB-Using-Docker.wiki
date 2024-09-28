@@ -12,7 +12,7 @@ Containers are light in weight which makes them portable, and they are isolated 
 [Browse for Docker images](https://hub.docker.com/)
 [MongoDB image](https://hub.docker.com/_/mongo)
 # Configuration
-## Adding images to Docker
+### Adding mongo image to Docker
 1. Go to Docker and search for mongo and click on the pull button
 ![Add mongo image](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/add-mongo-image-from-docker.png)
 ![Add mongo image output](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/add-output.png)
