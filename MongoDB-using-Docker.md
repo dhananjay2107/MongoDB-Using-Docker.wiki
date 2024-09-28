@@ -47,6 +47,10 @@ Containers are light in weight which makes them portable, and they are isolated 
 
 ### Verify the MongoDB connection and try connecting to mongo from the terminal
 
-> Command -> `docker exec -it mongo-demo mongosh -u mongoadmin -p mongodemo --authenticationDatabase admin1`
+> Command -> `docker exec -it mongo-demo mongosh -u mongoadmin -p mongodemo --authenticationDatabase admin`
 
 ![Verifying Mongo Connection](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/Screenshot%202024-09-28%20152421.png)
+
+### Verify through python code
+
+> Command -> `python connect_mongo.py`
