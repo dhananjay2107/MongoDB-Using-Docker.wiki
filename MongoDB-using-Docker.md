@@ -7,4 +7,4 @@ Containers are light in weight which makes them portable, and they are isolated 
 * Efficiency
 * Scalability
 # Setup and References
-Download the latest version of Docker Desktop -> https://www.docker.com/products/docker-desktop/
+[Download the latest version of Docker Desktop](https://www.docker.com/products/docker-desktop/)
