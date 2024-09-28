@@ -18,3 +18,8 @@ Containers are light in weight which makes them portable, and they are isolated 
 
 ![Add mongo image](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/add-mongo-image-from-docker.png)
 ![Add mongo image output](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/add-output.png)
+2. Using docker pull command from the terminal
+
+> Command -> `docker pull mongo`
+
+![Add mongo image output](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/Screenshot%202024-09-28%20133832.png)
