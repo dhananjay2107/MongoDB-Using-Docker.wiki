@@ -54,3 +54,14 @@ Containers are light in weight which makes them portable, and they are isolated 
 ### Verify through python code
 
 > Command -> `python connect_mongo.py`
+
+# Creating a Docker image to execute python scripts
+
+### 1. create a Dockerfile without any extension
+
+`FROM python:3.8`
+`WORKDIR /app`
+`COPY requirements.txt .`
+`RUN pip install --no-cache-dir -r requirements.txt`
+`COPY connect_mongo.py .`
+`CMD ["python", "connect_mongo.py"]`
