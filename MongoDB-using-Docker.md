@@ -101,3 +101,13 @@ In python script update
 ### 2. Execute the docker-compose yml file with the command
 
 > Command -> `docker-compose up --build`
+
+
+# Quick Overview
+
+* Introduction to Docker
+* Docker Setup
+* Adding image to Docker
+* Creating containers
+* Creating docker images
+* Using docker-compose for managing multiple containers
