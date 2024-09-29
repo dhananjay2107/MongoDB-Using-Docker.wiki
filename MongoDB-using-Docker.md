@@ -57,7 +57,7 @@ Containers are light in weight which makes them portable, and they are isolated 
 
 # Creating a Docker image to execute python scripts
 
-### 1. create a Dockerfile without any extension
+### 1. Create a Dockerfile without any extension
 
 `FROM python:3.8
 WORKDIR /app
@@ -67,3 +67,24 @@ COPY connect_mongo.py .
 CMD ["python", "connect_mongo.py"]`
 
 ![Dockerfile](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/dockerfile.png)
+
+### 2. Create a requirements.txt file that includes all the python libraries to be used.
+
+> Code -> `pymongo`
+
+### 3. Create the image with the dockerfile
+
+> Command -> `docker build -t my-python-app .` where my-python-app is the image name
+
+### 4. Run the image in a new container
+
+> Command -> `docker run --name my-running-app my-python-app` where "my-running-app" is the container name and "my-python-app" is the image name
+
+### 5. (Optional) If there is no communication between the two containers then add the both containers to a network.
+
+> Command -> `docker network create mongo-network`
+> Command -> `docker run --name mongo-demo --network mongo-network -p 27017:27017 -d mongo`
+> Command -> `docker run --name my-running-app --network mongo-network my-python-app`
+
+In python script update
+> Code -> `HOST = "localhost"` to `HOST = "mongo-demo"`
