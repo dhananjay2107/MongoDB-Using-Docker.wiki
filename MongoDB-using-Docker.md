@@ -83,7 +83,9 @@ CMD ["python", "connect_mongo.py"]`
 ### 5. (Optional) If there is no communication between the two containers then add the both containers to a network.
 
 > Command -> `docker network create mongo-network`
+
 > Command -> `docker run --name mongo-demo --network mongo-network -p 27017:27017 -d mongo`
+
 > Command -> `docker run --name my-running-app --network mongo-network my-python-app`
 
 In python script update
