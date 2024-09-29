@@ -59,9 +59,11 @@ Containers are light in weight which makes them portable, and they are isolated 
 
 ### 1. create a Dockerfile without any extension
 
-`FROM python:3.8`
-`WORKDIR /app`
-`COPY requirements.txt .`
-`RUN pip install --no-cache-dir -r requirements.txt`
-`COPY connect_mongo.py .`
-`CMD ["python", "connect_mongo.py"]`
+`FROM python:3.8
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY connect_mongo.py .
+CMD ["python", "connect_mongo.py"]`
+
+![Dockerfile](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/dockerfile.png)
