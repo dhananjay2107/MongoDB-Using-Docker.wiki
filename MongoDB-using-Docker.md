@@ -96,23 +96,8 @@ In python script update
 
 ### 1. Create a file named docker-compose.yml with the container configuration
 
-`version: '3.8'
-services:
-  mongo:
-    image: mongo
-    container_name: mongo-demo
-    environment:
-      MONGO_INITDB_ROOT_USERNAME: mongoadmin
-      MONGO_INITDB_ROOT_PASSWORD: mongodemo
-    ports:
-      - "27017:27017"
-
-  python-app:
-    build: .
-    depends_on:
-      - mongo
-    environment:
-      MONGO_URI: mongodb://mongoadmin:mongodemo@mongo-demo:27017/employeedb?authSource=admin
-    command: python /app/mongo.py`
-
 ![Dockercompose](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/docker-compose.png)
+
+### 2. Execute the docker-compose yml file with the command
+
+> Command -> `docker-compose up --build`
