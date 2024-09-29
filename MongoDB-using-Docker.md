@@ -84,9 +84,35 @@ CMD ["python", "connect_mongo.py"]`
 
 > Command -> `docker network create mongo-network`
 
-> Command -> `docker run --name mongo-demo --network mongo-network -p 27017:27017 -d mongo`
+> Command -> `docker run -d --name mongo-demo --network mongo-network -e MONGO_INITDB_ROOT_USERNAME=mongoadmin -e MONGO_INITDB_ROOT_PASSWORD=mongodemo -p 27017:27017 mongo`
 
 > Command -> `docker run --name my-running-app --network mongo-network my-python-app`
 
 In python script update
 > Code -> `HOST = "localhost"` to `HOST = "mongo-demo"`
+
+
+# Using Docker-compose for managing multiple containers
+
+### 1. Create a file named docker-compose.yml with the container configuration
+
+`version: '3.8'
+services:
+  mongo:
+    image: mongo
+    container_name: mongo-demo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongoadmin
+      MONGO_INITDB_ROOT_PASSWORD: mongodemo
+    ports:
+      - "27017:27017"
+
+  python-app:
+    build: .
+    depends_on:
+      - mongo
+    environment:
+      MONGO_URI: mongodb://mongoadmin:mongodemo@mongo-demo:27017/employeedb?authSource=admin
+    command: python /app/mongo.py`
+
+![Dockercompose](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/docker-compose.png)
