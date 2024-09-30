@@ -102,6 +102,61 @@ In python script update
 
 > Command -> `docker-compose up --build`
 
+# Creating Public and private Registry
+
+## Use Docker Hub (Public Registry)
+
+* Docker Hub is easy to use and works out of the box for public or private repositories (though private repositories have limited space on the free tier).
+* You can push images and later you can pull them from any environment
+
+### Steps to push images to Docker hub
+
+* Login to Docker Hub:
+
+> Command -> `docker login`
+
+* Tag the Docker image
+
+> Command -> `docker tag <image_name> <your_dockerhub_username>/<repo_name>:<tag>`
+> Command -> `docker tag my-python-app myusername/my-python-app:latest`
+
+* Push the image:
+
+> Command -> `docker push <your_dockerhub_username>/<repo_name>:<tag>`
+> Command -> `docker push myusername/my-python-app:latest`
+
+* Pulling image:
+
+> Command -> `docker pull <your_dockerhub_username>/<repo_name>:<tag>`
+
+## Set up a Private Docker Registry
+
+### Steps to push images to private Registry
+
+* Create a docker-compose.yml file with the below contents:
+> code -> `version: '3'
+services:
+  registry:
+    image: registry:2
+    ports:
+      - "5000:5000"`
+
+* Run the docker-compose file.
+
+> Command -> `docker-compose up -d`
+
+* Your private Docker registry will be running locally on port 5000. You can push and pull images to and from this registry.
+
+* Tag the image and then push to private Registry
+
+> Command -> `docker tag my-python-app localhost:5000/my-python-app:latest`
+
+> Command -> `docker push localhost:5000/my-python-app:latest`
+
+* Pulling image:
+
+> Command -> `docker pull localhost:5000/my-python-app:latest`
+
 
 # Quick Overview
 
