@@ -141,6 +141,8 @@ services:
     ports:
       - "5000:5000"`
 
+![Dockercompose](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/compose.png)
+
 * Run the docker-compose file.
 
 > Command -> `docker-compose up -d`
