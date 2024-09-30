@@ -168,3 +168,4 @@ services:
 * Creating containers
 * Creating docker images
 * Using docker-compose for managing multiple containers
+* Creating public and private Registry
