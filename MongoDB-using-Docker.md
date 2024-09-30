@@ -118,11 +118,13 @@ In python script update
 * Tag the Docker image
 
 > Command -> `docker tag <image_name> <your_dockerhub_username>/<repo_name>:<tag>`
+
 > Command -> `docker tag my-python-app myusername/my-python-app:latest`
 
 * Push the image:
 
 > Command -> `docker push <your_dockerhub_username>/<repo_name>:<tag>`
+
 > Command -> `docker push myusername/my-python-app:latest`
 
 * Pulling image:
