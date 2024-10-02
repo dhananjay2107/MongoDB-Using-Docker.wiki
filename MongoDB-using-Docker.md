@@ -55,31 +55,9 @@ CMD ["python", "connect_mongo.py"]`
 
 # Creating private Registry
 
-### Set up a Private Docker Registry
+### Set up a Private Docker Registry along with Registry UI
 
-* Create a docker-compose.yml file in the machine where we need to store the images. Include registry configuration and a regisry ui configuration
-
-`version: '3'
-
-services:
-  docker-registry:
-    image: registry:2
-    container_name: docker-registry
-    ports:
-      - 5000:5000
-    restart: always
-    volumes:
-      - ./volume:/var/lib/registry
-  
-  docker-registry-ui:
-    image: konradkleine/docker-registry-frontend:v2
-    container_name: docker-registry-ui
-    ports:
-      - 8080:80
-    environment:
-      ENV_DOCKER_REGISTRY_HOST: docker-registry
-      ENV_DOCKER_REGISTRY_PORT: 5000
-    restart: always`
+* Create a docker-compose.yml file in the machine where we need to store the images. Include registry configuration and a registry UI configuration
 
 ![Dockercompose-for-docker-registry](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/registry.png)
 
