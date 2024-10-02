@@ -11,12 +11,14 @@ Containers are light in weight which makes them portable, and they are isolated 
 
 ![Docker](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/Screenshot%202024-09-28%20130840.png)
 
-
 [Browse for Docker images](https://hub.docker.com/)
 
 [MongoDB image](https://hub.docker.com/_/mongo)
+
 # Configuration
+
 ### Adding mongo image to Docker
+
 1. Go to Docker and search for mongo and click on the pull button
 
 ![Add mongo image](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/add-mongo-image-from-docker.png)
@@ -29,33 +31,7 @@ Containers are light in weight which makes them portable, and they are isolated 
 
 ![Add mongo image output](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/Screenshot%202024-09-28%20133832.png)
 
-
-### Convert the image to a container
-
-> Command -> `docker run --name mongo-demo -d mongo`
-
-![Convert to container](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/convert-container.png)
-
-![Convert to container](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/Screenshot%202024-09-28%20135411.png)
-
-
-### (Optional) Combining the image addition and conversion to container along with setting the mongoDB configurations
-
-> Command -> `docker run -d --name mongo-demo -e MONGO_INITDB_ROOT_USERNAME=mongoadmin -e MONGO_INITDB_ROOT_PASSWORD=mongodemo -p 27017:27017 mongo`
-
-![Combining image & creating container & mongo configurations](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/Screenshot%202024-09-28%20141824.png)
-
-### Verify the MongoDB connection and try connecting to mongo from the terminal
-
-> Command -> `docker exec -it mongo-demo mongosh -u mongoadmin -p mongodemo --authenticationDatabase admin`
-
-![Verifying Mongo Connection](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/Screenshot%202024-09-28%20152421.png)
-
-### Verify through python code
-
-> Command -> `python connect_mongo.py`
-
-# Creating a Docker image to execute python scripts
+# Creating your own Docker image to execute python scripts
 
 ### 1. Create a Dockerfile without any extension
 
@@ -76,23 +52,79 @@ CMD ["python", "connect_mongo.py"]`
 
 > Command -> `docker build -t my-python-app .` where my-python-app is the image name
 
-### 4. Run the image in a new container
 
-> Command -> `docker run --name my-running-app my-python-app` where "my-running-app" is the container name and "my-python-app" is the image name
+# Creating private Registry
 
-### 5. (Optional) If there is no communication between the two containers then add the both containers to a network.
+### Set up a Private Docker Registry
 
-> Command -> `docker network create mongo-network`
+* Create a docker-compose.yml file in the machine where we need to store the images. Include registry configuration and a regisry ui configuration
 
-> Command -> `docker run -d --name mongo-demo --network mongo-network -e MONGO_INITDB_ROOT_USERNAME=mongoadmin -e MONGO_INITDB_ROOT_PASSWORD=mongodemo -p 27017:27017 mongo`
+`version: '3'
 
-> Command -> `docker run --name my-running-app --network mongo-network my-python-app`
+services:
+  docker-registry:
+    image: registry:2
+    container_name: docker-registry
+    ports:
+      - 5000:5000
+    restart: always
+    volumes:
+      - ./volume:/var/lib/registry
+  
+  docker-registry-ui:
+    image: konradkleine/docker-registry-frontend:v2
+    container_name: docker-registry-ui
+    ports:
+      - 8080:80
+    environment:
+      ENV_DOCKER_REGISTRY_HOST: docker-registry
+      ENV_DOCKER_REGISTRY_PORT: 5000
+    restart: always`
 
-In python script update
-> Code -> `HOST = "localhost"` to `HOST = "mongo-demo"`
+![Dockercompose-for-docker-registry](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/registry.png)
+
+* In the main folder create a folder named 'volume' where the docker registry will get mounted for accessing
+
+> command: `mkdir volume`
+
+* Run the docker-compose file.
+
+> Command -> `docker-compose -f docker-compose.yml up`
+
+* Your private Docker registry will be running locally on port 5000. You can view all images from the ui.
+
+![Registry UI](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/registryui.png)
+
+### Push both mongo and my-python-app image to local registry
+
+Steps to push images to private Registry
+
+* Tag both the image
+
+> Command -> `docker tag mongo:latest localhost:5000/mongodb:v1`
+
+> Command -> `docker tag my-python-app localhost:5000/my-python-app:v1`
+
+* Push the image
+
+> Command -> `docker push localhost:5000/mongodb:v1`
+
+> Command -> `docker push localhost:5000/my-python-app:v1`
+
+Once pushing is completed you can view the images list in the local registry from the registry UI
+
+![Registry UI after pushing](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/local-registry-push.png)
+
+* Pulling image:
+
+> Command -> `docker pull localhost:5000/mongodb:v1`
+
+> Command -> `docker pull localhost:5000/my-python-app:v1`
+
+Now the images will be pulled from the local registry
 
 
-# Using Docker-compose for managing multiple containers
+# Use Docker-compose to run both images
 
 ### 1. Create a file named docker-compose.yml with the container configuration
 
@@ -102,72 +134,12 @@ In python script update
 
 > Command -> `docker-compose up --build`
 
-# Creating Public and private Registry
-
-## Use Docker Hub (Public Registry)
-
-* Docker Hub is easy to use and works out of the box for public or private repositories (though private repositories have limited space on the free tier).
-* You can push images and later you can pull them from any environment
-
-### Steps to push images to Docker hub
-
-* Login to Docker Hub:
-
-> Command -> `docker login`
-
-* Tag the Docker image
-
-> Command -> `docker tag <image_name> <your_dockerhub_username>/<repo_name>:<tag>`
-
-> Command -> `docker tag my-python-app myusername/my-python-app:latest`
-
-* Push the image:
-
-> Command -> `docker push <your_dockerhub_username>/<repo_name>:<tag>`
-
-> Command -> `docker push myusername/my-python-app:latest`
-
-* Pulling image:
-
-> Command -> `docker pull <your_dockerhub_username>/<repo_name>:<tag>`
-
-## Set up a Private Docker Registry
-
-### Steps to push images to private Registry
-
-* Create a docker-compose.yml file with the below contents:
-> code -> `version: '3'
-services:
-  registry:
-    image: registry:2
-    ports:
-      - "5000:5000"`
-
-![Dockercompose](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/compose.png)
-
-* Run the docker-compose file.
-
-> Command -> `docker-compose up -d`
-
-* Your private Docker registry will be running locally on port 5000. You can push and pull images to and from this registry.
-
-* Tag the image and then push to private Registry
-
-> Command -> `docker tag my-python-app localhost:5000/my-python-app:latest`
-
-> Command -> `docker push localhost:5000/my-python-app:latest`
-
-* Pulling image:
-
-> Command -> `docker pull localhost:5000/my-python-app:latest`
-
-
 # Quick Overview
 
 * Introduction to Docker
 * Docker Setup
-* Adding image to Docker
-* Creating containers
-* Creating docker images
-* Using docker-compose for managing multiple containers
-* Creating public and private Registry
+* Pulling images from docker hub
+* Creating your own docker image
+* Creating local Registry
+* Pushing images to local registry
+* Use Docker-compose to run both images
