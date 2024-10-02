@@ -1,11 +1,13 @@
 # What is Docker?
 Docker is an open-source containerization platform by which you can pack your application and all its dependencies into a standardized unit called a container.
 Containers are light in weight which makes them portable, and they are isolated from the underlying infrastructure and from each other container.
+
 ## Why Docker?
 * Portability
 * Reproducibility
 * Efficiency
 * Scalability
+
 # Setup and References
 [Download & install latest version of Docker Desktop](https://www.docker.com/products/docker-desktop/)
 
@@ -106,7 +108,7 @@ Now the images will be pulled from the local registry
 
 ### 1. Create a file named docker-compose.yml with the container configuration
 
-![Dockercompose](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/docker-compose.png)
+![Dockercompose](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/docker-compose-new.png)
 
 ### 2. Execute the docker-compose yml file with the command
 
