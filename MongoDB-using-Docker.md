@@ -146,7 +146,10 @@ Now the images will be pulled from the local registry
 
 ### 2. Execute the docker-compose yml file with the command
 
-> Command```docker-compose up --build```
+> Command
+```
+docker-compose up --build
+```
 
 # Quick Overview
 
