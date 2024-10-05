@@ -68,8 +68,29 @@ where my-python-app is the image name
 ### Set up a Private Docker Registry along with Registry UI
 
 * Create a docker-compose.yml file in the machine where we need to store the images. Include registry configuration and a registry UI configuration
+```
+version: '3'
 
-![Dockercompose-for-docker-registry](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/registry.png)
+services:
+  docker-registry:
+    image: registry:2
+    container_name: docker-registry
+    ports:
+      - 5000:5000
+    restart: always
+    volumes:
+      - ./volume:/var/lib/registry
+  
+  docker-registry-ui:
+    image: konradkleine/docker-registry-frontend:v2
+    container_name: docker-registry-ui
+    ports:
+      - 8080:80
+    environment:
+      ENV_DOCKER_REGISTRY_HOST: docker-registry
+      ENV_DOCKER_REGISTRY_PORT: 5000
+    restart: always
+```
 
 * In the main folder create a folder named 'volume' where the docker registry will get mounted for accessing
 
@@ -126,8 +147,31 @@ Now the images will be pulled from the local registry
 # Use Docker-compose to run both images
 
 ### 1. Create a file named docker-compose.yml with the container configuration
+```
+version: '3.8'
+services:
+  mongo:
+    image: localhost:5000/mongodb:v1
+    container_name: mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongoadmin
+      MONGO_INITDB_ROOT_PASSWORD: mongodemo
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./mongo-data:/data/db
 
-![Dockercompose](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/docker-compose-new.png)
+  python-app:
+    build: .
+    depends_on:
+      - mongo
+    environment:
+      MONGO_URI: mongodb://mongoadmin:mongodemo@mongodb:27017/employeedb?authSource=admin
+    command: python /app/connect_mongo.py
+
+volumes:
+  mongo-data:
+```
 
 ### 2. Execute the docker-compose yml file with the command
 
