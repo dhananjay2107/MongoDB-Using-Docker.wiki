@@ -29,7 +29,6 @@ Containers are light in weight which makes them portable, and they are isolated 
 
 2. Using docker pull command from the terminal
 
-> Command
 ```
 docker pull mongo
 ```
@@ -53,12 +52,12 @@ CMD ["python", "connect_mongo.py"]
 
 ### 2. Create a requirements.txt file that includes all the python libraries to be used.
 
-> Code 
-```pymongo```
+```
+pymongo
+```
 
 ### 3. Create the image with the dockerfile
 
-> Command
 ```
 docker build -t my-python-app .
 ``` 
@@ -74,14 +73,11 @@ where my-python-app is the image name
 
 * In the main folder create a folder named 'volume' where the docker registry will get mounted for accessing
 
-> Command 
 ```
 mkdir volume
 ```
 
 * Run the docker-compose file.
-
-> Command
  
 ```
 docker-compose -f docker-compose.yml up
@@ -97,40 +93,29 @@ Steps to push images to private Registry
 
 * Tag both the image
 
-> Command
 ```
 docker tag mongo:latest localhost:5000/mongodb:v1
 ```
 
-> Command
 ```
 docker tag my-python-app localhost:5000/my-python-app:v1
 ```
 
 * Push the image
-
-> Command
 ```
 docker push localhost:5000/mongodb:v1
 ```
-
-> Command
 ```
 docker push localhost:5000/my-python-app:v1
 ```
-
 Once pushing is completed you can view the images list in the local registry from the registry UI
 
 ![Registry UI after pushing](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/local-registry-push.png)
 
 * Pulling image:
-
-> Command
 ```
 docker pull localhost:5000/mongodb:v1
 ```
-
-> Command
 ```
 docker pull localhost:5000/my-python-app:v1
 ```
@@ -146,7 +131,6 @@ Now the images will be pulled from the local registry
 
 ### 2. Execute the docker-compose yml file with the command
 
-> Command
 ```
 docker-compose up --build
 ```
