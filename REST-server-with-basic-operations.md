@@ -86,3 +86,6 @@ new_restaurant = {
 response = httpx.post("http://127.0.0.1:8000/restaurants", json=new_restaurant)
 print(response.json())
 ```
+### 7. Access the implemented api documentation from the /docs path
+
+![swagger-ui](https://github.com/dhananjay2107/MongoDB-Using-Docker/blob/main/images/swagger-ui.png)
